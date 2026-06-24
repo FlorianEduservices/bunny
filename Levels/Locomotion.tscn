@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://ckohg3et3i10u"]
+
+[ext_resource type="PackedScene" uid="uid://dv47stxklj0nt" path="res://Character/Bunny.tscn" id="1_koubn"]
+[ext_resource type="Script" uid="uid://dqwudtuis432w" path="res://Levels/locomotion.gd" id="1_qmnps"]
+[ext_resource type="PackedScene" uid="uid://bc4klwes085hb" path="res://GPE/Checkpoint.tscn" id="3_jgn5b"]
+[ext_resource type="PackedScene" uid="uid://k6idqsec44v5" path="res://Character/craby.tscn" id="4_doqx0"]
+[ext_resource type="PackedScene" uid="uid://cpda8nh7yip7r" path="res://Platforms/LinearPlatform.tscn" id="5_frlcd"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_oh36m"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_koubn"]
+
+[sub_resource type="Sky" id="Sky_qmnps"]
+sky_material = SubResource("ProceduralSkyMaterial_koubn")
+
+[sub_resource type="Environment" id="Environment_jgn5b"]
+background_mode = 2
+sky = SubResource("Sky_qmnps")
+
+[node name="GYM_Locomotion" type="Node3D" unique_id=1993764255]
+script = ExtResource("1_qmnps")
+
+[node name="CSGCombiner3D" type="CSGCombiner3D" parent="." unique_id=2070869790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.19794935, 0)
+use_collision = true
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=197124053]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 0.5014633, -0.25517452, 0)
+mesh = SubResource("BoxMesh_oh36m")
+
+[node name="CSGMesh3D4" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=1131343215]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, -3.0038486, -0.25517452, 0)
+mesh = SubResource("BoxMesh_oh36m")
+
+[node name="CSGMesh3D2" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=402004298]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 9.491603, -0.25517452, 0)
+mesh = SubResource("BoxMesh_oh36m")
+
+[node name="CSGMesh3D3" type="CSGMesh3D" parent="CSGCombiner3D" unique_id=1863376538]
+transform = Transform3D(3, 0, 0, 0, 1, 0, 0, 0, 1, 15.451006, 2.6556902, 0)
+mesh = SubResource("BoxMesh_oh36m")
+
+[node name="Bunny" parent="." unique_id=1026796995 instance=ExtResource("1_koubn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5423851, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=873957288]
+environment = SubResource("Environment_jgn5b")
+
+[node name="Checkpoint" parent="." unique_id=1635562663 instance=ExtResource("3_jgn5b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.05035, 0.9047282, 0)
+
+[node name="Crab2" parent="." unique_id=333879023 instance=ExtResource("4_doqx0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6490507, 0.5619197, 0)
+
+[node name="LinearPlatform" parent="." unique_id=805615326 instance=ExtResource("5_frlcd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.528727, 2.4767425, 0)

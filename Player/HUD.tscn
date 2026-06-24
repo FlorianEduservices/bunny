@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://dm5jecwtp7io2"]
+
+[ext_resource type="Texture2D" uid="uid://dopvokf7xarvw" path="res://Player/heart.png" id="1_a1gsu"]
+[ext_resource type="Script" uid="uid://c0c5i16punrgw" path="res://Player/hud.gd" id="1_jrba6"]
+
+[node name="Hud" type="Control" unique_id=1504141801]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_jrba6")
+metadata/_edit_use_anchors_ = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=871177132]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+grow_vertical = 0
+
+[node name="TextureRect1" type="TextureRect" parent="HBoxContainer" unique_id=1403898413]
+layout_mode = 2
+texture = ExtResource("1_a1gsu")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer" unique_id=1099617090]
+layout_mode = 2
+texture = ExtResource("1_a1gsu")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer" unique_id=1868595556]
+layout_mode = 2
+texture = ExtResource("1_a1gsu")

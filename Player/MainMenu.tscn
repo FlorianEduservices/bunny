@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://2d3jkuyx5n0d"]
+
+[ext_resource type="Script" uid="uid://lodhl50iturv" path="res://Player/main_menu.gd" id="1_71wd4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_71wd4"]
+
+[node name="MainMenu" type="Control" unique_id=2053998422]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_71wd4")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1645124270]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -85.0
+offset_right = 231.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PlayButton" type="Button" parent="VBoxContainer" unique_id=787882323]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/PlayButton" unique_id=1840058916]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -24.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play
+"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=939398575]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="QuitButton" type="Button" parent="VBoxContainer" unique_id=1299886803]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/QuitButton" unique_id=1722398545]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -37.5
+offset_bottom = 37.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Quit
+
+"
+label_settings = SubResource("LabelSettings_71wd4")
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://k6idqsec44v5"]
+
+[ext_resource type="PackedScene" uid="uid://bck86yiy6fnte" path="res://Quaternius/Crab.gltf" id="1_6xqsf"]
+[ext_resource type="Script" uid="uid://fcprvwsr7b3g" path="res://Character/craby.gd" id="2_lqo8i"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_6xqsf"]
+radius = 0.3413086
+height = 0.9057617
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lqo8i"]
+size = Vector3(0.6053467, 0.21972656, 0.5065918)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lqo8i"]
+height = 0.7319336
+radius = 0.6855469
+
+[node name="Crab2" unique_id=333879023 instance=ExtResource("1_6xqsf")]
+script = ExtResource("2_lqo8i")
+
+[node name="MonsterArmature" parent="." index="0" unique_id=1149833899]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+
+[node name="Crab" parent="MonsterArmature/Skeleton3D" parent_id_path=PackedInt32Array(1767166813) index="0" unique_id=2113803116]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=30646228]
+autoplay = &"Walk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." index="2" unique_id=650234560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40625, 0)
+shape = SubResource("CapsuleShape3D_6xqsf")
+
+[node name="RayCastMinusX" type="RayCast3D" parent="." index="3" unique_id=781921374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8072307, 0, 0)
+
+[node name="RayCastPlusX" type="RayCast3D" parent="." index="4" unique_id=791910048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.86494386, 0, 0)
+
+[node name="DeathArea3D" type="Area3D" parent="." index="5" unique_id=338650089]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DeathArea3D" index="0" unique_id=122180653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.018005371, 1.1163265, -0.045043945)
+shape = SubResource("BoxShape3D_lqo8i")
+
+[node name="KillArea3D" type="Area3D" parent="." index="6" unique_id=401096629]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="KillArea3D" index="0" unique_id=1369145731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46020508, 0)
+shape = SubResource("CylinderShape3D_lqo8i")
